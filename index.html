@@ -637,6 +637,19 @@
             font-size: 0.95rem;
         }
 
+        .ed-mobile-panel a.ed-mobile-call {
+            justify-content: space-between;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            color: var(--ochre-deep);
+        }
+
+        .ed-mobile-panel a.ed-mobile-call span:last-child {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-variant-numeric: tabular-nums lining-nums;
+        }
+
         /* ---------- Hero ---------- */
         /* 첫 화면(.ed-hero-screen) 바로 아래에 붙여 둔다: 스크롤을 시작하면 곧장 보이고,
            캡션이 끝나는 곳에서 히어로도 끝난다 */
@@ -844,6 +857,20 @@
             letter-spacing: 0.04em;
             color: var(--ochre-deep);
             white-space: nowrap;
+        }
+
+        .ed-call-number {
+            font-family: var(--font-serif);
+            font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            font-variant-numeric: tabular-nums lining-nums;
+        }
+
+        .ed-call-note {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: var(--charcoal-soft);
         }
 
         .ed-status.is-closed {
@@ -3100,6 +3127,7 @@
             <a href="#yaksa-donation"><span class="ed-num">03</span><span data-kr="한평불사" data-en="Han-pyeong">한평불사</span></a>
             <a href="#journey"><span class="ed-num">04</span><span data-kr="실천 여정" data-en="Journey">실천 여정</span></a>
             <a href="#master-plan"><span class="ed-num">05</span><span>Master Plan</span></a>
+            <a href="tel:010-3501-0078" class="ed-mobile-call" onclick="gtag('event', 'phone_click', {'event_category': 'inquiry', 'event_label': 'templestay', 'transport_type': 'beacon'});"><span data-kr="템플스테이 상담" data-en="Temple Stay Inquiry">템플스테이 상담</span><span>010-3501-0078</span></a>
             <a href="#yaksa-donation" class="btn-primary ed-mobile-cta" data-kr="동참하기 →" data-en="Join →">동참하기 →</a>
         </div>
     </nav>
@@ -3161,34 +3189,32 @@
                         </p>
                     </div>
 
-                    <!-- 대표 일정: 개원법회 & 싯다르타 순례길 -->
-                    <article class="ed-invite-feature group scroll-reveal" onclick="openOpeningCeremonyModal()">
+                    <!-- 대표 일정: 상시 템플스테이 (11월 개원법회 & 순례길 1구간은 마감되어 내림, 모달은 유지) -->
+                    <article class="ed-invite-feature group scroll-reveal" onclick="openAprilTempleStayModal()">
                         <div class="ed-media aspect-[3/2]">
-                            <img src="resource/img/gobul.jpeg" alt="JustBe 히말라야 선원 법회" data-kr-alt="JustBe 히말라야 선원 법회"
-                                data-en-alt="Dharma ceremony at JustBe Himalaya Temple" loading="lazy" width="800" height="450">
+                            <img src="resource/img/ecofarm.jpg" alt="JustBe 히말라야 템플스테이" data-kr-alt="JustBe 히말라야 템플스테이"
+                                data-en-alt="JustBe Himalaya Temple Stay" loading="lazy" width="1200" height="900">
                         </div>
                         <div class="ed-invite-feature-body">
-                            <p class="ed-kicker">2026 · 11.03 — 11.11</p>
-                            <h3 class="ed-card-title" data-kr="히말라야 선원 개원법회 & 싯다르타 순례길 1구간 트레킹"
-                                data-en="Himalaya Temple Opening & Siddhartha Trail Section 1 Trek">히말라야 선원 개원법회 & 싯다르타 순례길 1구간 트레킹</h3>
-                            <p class="ed-meta" data-kr="개원법회 후, 완만한 첫 구간 5시간을 함께 걷습니다" data-en="After the opening ceremony, we walk the gentle first section together, about five hours">개원법회 후, 완만한 첫 구간 5시간을 함께 걷습니다</p>
-                            <button type="button" class="btn-secondary mt-6" data-kr="모집 마감 안내 →" data-en="Registration Closed →">모집 마감 안내 →</button>
+                            <p class="ed-kicker">Temple Stay · 365 Days</p>
+                            <h3 class="ed-card-title" data-kr="JustBe 히말라야 템플스테이"
+                                data-en="JustBe Himalaya Temple Stay">JustBe 히말라야 템플스테이</h3>
+                            <p class="ed-meta" data-kr="365일 상시 운영 · 원하시는 날짜에 1박부터 머무실 수 있습니다" data-en="Open 365 days · stay on any dates you like, from one night">365일 상시 운영 · 원하시는 날짜에 1박부터 머무실 수 있습니다</p>
+                            <button type="button" class="btn-secondary mt-6" data-kr="참가하기 →" data-en="Join →">참가하기 →</button>
                         </div>
                     </article>
 
-                    <!-- 일정 리스트: 상시 템플스테이 + 지난 순례 -->
+                    <!-- 템플스테이 상담 대표번호 -->
                     <div class="ed-invite-list scroll-reveal">
-                        <button type="button" class="ed-invite-row" onclick="openAprilTempleStayModal()">
-                            <span class="ed-date" data-kr="상시" data-en="Year-round">상시</span>
+                        <a href="tel:010-3501-0078" class="ed-invite-row ed-invite-call" onclick="gtag('event', 'phone_click', {'event_category': 'inquiry', 'event_label': 'templestay', 'transport_type': 'beacon'});">
+                            <span class="ed-date" data-kr="상담" data-en="Inquiry">상담</span>
                             <span class="ed-row-body">
-                                <span class="ed-row-year">Temple Stay · 365 Days</span>
-                                <span class="ed-row-title" data-kr="JustBe 히말라야 템플스테이"
-                                    data-en="JustBe Himalaya Temple Stay">JustBe 히말라야 템플스테이</span>
+                                <span class="ed-row-year" data-kr="템플스테이 상담 · 대표번호" data-en="Temple Stay Inquiry · Main Line">템플스테이 상담 · 대표번호</span>
+                                <span class="ed-row-title ed-call-number">010-3501-0078</span>
+                                <span class="ed-call-note" data-kr="일정·숙박·항공 문의 모두 편하게 전화나 문자 주세요" data-en="Call or text us about dates, lodging or flights">일정·숙박·항공 문의 모두 편하게 전화나 문자 주세요</span>
                             </span>
-                            <span class="ed-status" data-kr="참가하기 →" data-en="Join →">참가하기 →</span>
-                        </button>
-
-
+                            <span class="ed-status" data-kr="전화하기 →" data-en="Call →">전화하기 →</span>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -4296,10 +4322,15 @@
                 data-en="<span class='inline-block'>Account: Nonghyup <span class='text-white font-mono'>301-0373-8315-51</span></span> <span class='inline-block'>(Account holder: Hongdae Zen Center, Jogye Order)</span> <span class='inline-block'>SWIFT/BIC: <span class='text-white font-mono'>NACFKRSE</span></span>">
                 <span class="inline-block">계좌: 농협 <span class="text-white font-mono">301-0373-8315-51</span></span> <span class="inline-block">(예금주: 대한불교조계종 홍대선원)</span>
             </p>
-            <p class="mt-1 mb-8 text-sm md:text-base"
+            <p class="mt-1 text-sm md:text-base"
                 data-kr="문의: <a href='tel:010-5708-2423' class='text-ochre-300 hover:text-white'>010-5708-2423</a>"
                 data-en="Contact: <a href='tel:010-5708-2423' class='text-ochre-300 hover:text-white'>010-5708-2423</a>">
                 문의: <a href="tel:010-5708-2423" class="text-ochre-300 hover:text-white">010-5708-2423</a>
+            </p>
+            <p class="mt-1 mb-8 text-sm md:text-base"
+                data-kr="템플스테이 상담: <a href='tel:010-3501-0078' class='text-ochre-300 hover:text-white'>010-3501-0078</a>"
+                data-en="Temple Stay Inquiry: <a href='tel:+821035010078' class='text-ochre-300 hover:text-white'>+82 10-3501-0078</a>">
+                템플스테이 상담: <a href="tel:010-3501-0078" class="text-ochre-300 hover:text-white">010-3501-0078</a>
             </p>
 
             <!-- 소셜 미디어 링크 -->
