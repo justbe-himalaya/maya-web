@@ -1,0 +1,35 @@
+/* Walk the trail: map + photos popping up along the route */
+.walk{background:#1c2a22;color:#eef0ea}
+.walk h2{color:#fff}
+.walk .sub{color:#cfd6cc}
+.wk-stage{position:relative;border-radius:16px;overflow:hidden;background:#2a3a30;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+#wk-map{height:min(72vh,640px);min-height:380px;background:#d8d3c4}
+.wk-layers{position:absolute;top:12px;right:12px;z-index:500;display:flex;border-radius:99px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.wk-layers button{font:600 12px/1 inherit;padding:8px 12px;border:0;background:rgba(255,255,255,.92);color:#252522;cursor:pointer}
+.wk-layers button[aria-pressed=true]{background:#A9793A;color:#fff}
+.wk-card{position:absolute;left:12px;bottom:30px;z-index:600;width:min(340px,calc(100% - 24px));background:#F5F2EA;color:#252522;border-radius:14px;overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,.35);opacity:0;transform:translateY(14px) scale(.96);transition:opacity .35s,transform .35s;pointer-events:none}
+.wk-card.on{opacity:1;transform:none;pointer-events:auto}
+.wk-card img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#ddd6c6}
+.wk-card .t{padding:10px 14px 12px;font-size:14px;line-height:1.5}
+.wk-card .t b{display:block;font-size:12px;letter-spacing:.04em;color:#A9793A;margin-bottom:2px}
+.wk-card .x{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:18px;line-height:30px;cursor:pointer}
+.wk-ctl{display:grid;grid-template-columns:auto 1fr auto;gap:10px 14px;align-items:center;padding:14px 16px;background:#23382D}
+.wk-play{width:48px;height:48px;border-radius:50%;border:0;background:#C99A55;color:#1c2a22;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.wk-play:focus-visible,.wk-days button:focus-visible,.wk-speed button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.wk-read{font-size:14px;color:#e8ebe4;font-variant-numeric:tabular-nums}
+.wk-read b{color:#fff;font-size:16px}
+.wk-speed{display:flex;gap:4px}
+.wk-speed button{font:600 12px/1 inherit;padding:7px 9px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#e8ebe4;cursor:pointer}
+.wk-speed button[aria-pressed=true]{background:#fff;color:#1c2a22}
+.wk-prof{grid-column:1/-1;position:relative;height:64px;cursor:pointer;touch-action:none}
+.wk-prof svg{display:block;width:100%;height:100%}
+.wk-days{display:flex;gap:6px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:thin}
+.wk-days button{flex:none;font:600 13px/1 inherit;padding:8px 11px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#e8ebe4;cursor:pointer}
+.wk-days button[aria-pressed=true]{background:#C99A55;border-color:#C99A55;color:#1c2a22}
+.wk-note{font-size:13px;color:#aeb8ab;margin-top:10px}
+.wk-pin{width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:#A9793A center/cover no-repeat;box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform .25s}
+.wk-pin.hot{transform:scale(1.6);border-color:#C99A55;z-index:1000}
+.wk-walker{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid #c0392b;box-shadow:0 0 0 6px rgba(192,57,43,.25)}
+.wk-daylbl{font:700 11px/20px Pretendard,system-ui,sans-serif;width:20px;height:20px;border-radius:50%;background:#23382D;color:#fff;text-align:center;border:1.5px solid #fff}
+@media (max-width:640px){#wk-map{height:62vh}.wk-ctl{grid-template-columns:auto 1fr}.wk-speed{grid-column:1/-1}.wk-card{width:58%;top:58px;bottom:auto;border-radius:10px}.wk-card .t{padding:6px 10px 8px;font-size:12.5px}.wk-card .t b{font-size:11px}.wk-card .x{width:26px;height:26px;line-height:26px;font-size:16px}}
+@media (prefers-reduced-motion:reduce){.wk-card,.wk-pin{transition:none}}
