@@ -235,7 +235,7 @@ document.querySelectorAll('.day .ph').forEach(im=>{const rm=()=>im.remove();if(i
 document.getElementById('tips').innerHTML=tips.map(t=>`<div class="tip"><h3><span lang="en">${t[0]}</span><span lang="ko">${t[1]}</span></h3><p><span lang="en">${t[2]}</span><span lang="ko">${t[3]}</span></p></div>`).join('');
 const F=document.getElementById('files');
 const lk=(f,en,ko,big)=>`<a class="${big?'big':''}" href="gpx/${f}.gpx" download><span lang="en">${en}</span><span lang="ko">${ko}</span></a>`;
-F.innerHTML=lk('Siddhartha_Pilgrimage_Trail_18days','Whole trail · one GPX','전체 길 · GPX 한 파일',1)+T.map((t,i)=>lk('Day'+String(i+1).padStart(2,'0'),'Day '+(i+1),(i+1)+'일')).join('');
+F.innerHTML='<a class="big" href="siddhartha-trail-guide-ko.pdf" download><span lang="en">Printable guide · PDF (Korean)</span><span lang="ko">인쇄용 안내서 · PDF</span></a>'+lk('Siddhartha_Pilgrimage_Trail_18days','Whole trail · one GPX','전체 길 · GPX 한 파일',1)+T.map((t,i)=>lk('Day'+String(i+1).padStart(2,'0'),'Day '+(i+1),(i+1)+'일')).join('');
 // map
 const map=document.getElementById('map');
 const all=T.flatMap(t=>t.line);const k=Math.cos(27.85*Math.PI/180);
