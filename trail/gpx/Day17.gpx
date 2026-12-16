@@ -1,5 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Siddhartha Pilgrimage Trail" xmlns="http://www.topografix.com/GPX/1/1">
+<wpt lat="27.68988" lon="83.42863"><name>D17 0.0 Club Jawai (Belbas)</name><desc>Set off south on village lanes. Flat all day. | 클럽 자와이 (벨바스): 남쪽 마을길로 출발합니다. 하루 종일 평지입니다. [map]</desc><sym>Flag, Blue</sym><type>start</type></wpt>
+<wpt lat="27.68649" lon="83.43017"><name>D17 0.5 Mahendra Highway crossing</name><desc>Cross the highway only (about 50 m). Watch the traffic. | 마헨드라 하이웨이 건너기: 하이웨이는 건너기만 합니다 (약 50 m). 차를 잘 보고 건넙니다. [map]</desc><sym>Danger Area</sym><type>caution</type></wpt>
+<wpt lat="27.67895" lon="83.42649"><name>D17 1.7 Tinau River bridge</name><desc>Cross the Tinau on the road bridge. Do not use any ford. | 티나우 강 다리: 찻길 다리로 티나우 강을 건넙니다. 걸어서 건너는 곳(포드)은 쓰지 않습니다. [map]</desc><sym>Bridge</sym><type>bridge</type></wpt>
+<wpt lat="27.67199" lon="83.42329"><name>D17 2.6 Butwal Ward 14 office</name><desc>Pass the ward office shown on the map and keep south on the lanes. | 부트왈 14구 사무소 앞: 지도에 있는 구 사무소 앞을 지나 남쪽 마을길로 계속 갑니다. [map]</desc><sym>City (Small)</sym><type>village</type></wpt>
+<wpt lat="27.65778" lon="83.42133"><name>D17 5.0 Join the team's Day 16 track</name><desc>From here you are on the quiet village road the team liked best. Follow their track to the end. | 탐사대 16일차 길 합류: 여기서부터 탐사대가 가장 좋았다고 한 차 적은 마을길입니다. 끝까지 탐사대 길 그대로 갑니다.</desc><sym>Crossing</sym><type>junction</type></wpt>
+<wpt lat="27.64815" lon="83.4167"><name>D17 6.7 Team rest spot</name><desc>The team rested about 20 min here. | 탐사대 쉼터: 탐사대가 약 20분 쉰 곳입니다.</desc><sym>Picnic Area</sym><type>rest</type></wpt>
+<wpt lat="27.64045" lon="83.40764"><name>D17 8.0 Tamnagar–Pharsatikar road crossing</name><desc>Meet and cross a paved road (about 260 m of asphalt). A school stands by the road. | 탐나가르–파르사티카르 길 건너기: 포장길을 만나 건너갑니다 (포장 약 260 m). 길가에 학교가 있습니다.</desc><sym>Crossing</sym><type>junction</type></wpt>
+<wpt lat="27.6303" lon="83.4025"><name>D17 9.4 Pharsatikar (lunch)</name><desc>The bazaar village where the team had lunch (50–60 min). Bus stop, pharmacy and schools. Fill water. | 파르사티카르 (점심): 탐사대가 점심을 먹은 장터 마을입니다 (약 50분–1시간). 버스 정류장, 약국, 학교가 있습니다. 물을 채웁니다.</desc><sym>Restaurant</sym><type>food</type></wpt>
+<wpt lat="27.62201" lon="83.38302"><name>D17 12.2 Kewalpur</name><desc>Village with a primary school. The team passed at 15:05. | 케왈푸르: 초등학교가 있는 마을입니다. 탐사대는 15:05에 지났습니다.</desc><sym>City (Small)</sym><type>village</type></wpt>
+<wpt lat="27.61821" lon="83.3715"><name>D17 13.8 Stream bridge</name><desc>Cross the stream by the bridge. Manpakadi and Bhagalapur come next. | 개울 다리: 다리로 개울을 건넙니다. 곧 만파카디·바갈라푸르입니다.</desc><sym>Bridge</sym><type>bridge</type></wpt>
+<wpt lat="27.61418" lon="83.37081"><name>D17 14.3 Manpakadi / Bhagalapur</name><desc>Village with the Suddhodhan Rural Municipality office, a health post and schools. The team rested about 25 min. | 만파카디 · 바갈라푸르: 슛도단 농촌자치구 사무소, 보건소, 학교가 있는 마을입니다. 탐사대가 25분쯤 쉬었습니다.</desc><sym>Waypoint</sym><type>tea</type></wpt>
+<wpt lat="27.6085" lon="83.36848"><name>D17 15.0 Stream bridge (avoid the ford)</name><desc>Cross by the road bridge. Do not use the mapped ford and field path about 200 m to the east. | 개울 다리 (포드 피하기): 찻길 다리로 건넙니다. 동쪽 약 200 m의 지도상 포드와 밭길은 쓰지 않습니다.</desc><sym>Bridge</sym><type>bridge</type></wpt>
+<wpt lat="27.59412" lon="83.35767"><name>D17 17.0 Shakhiya Fish Resort</name><desc>12 rooms; no phone number on file. The team arrived at 16:48. | 샤키야 피시 리조트: 객실 12개, 전화번호는 없습니다. 탐사대는 16:48에 도착했습니다.</desc><sym>Flag, Red</sym><type>end</type></wpt>
 <trk><name>Day 17 · Belbas – village lanes – Shakhiya</name><trkseg>
 <trkpt lat="27.689879" lon="83.428635"/>
 <trkpt lat="27.689024" lon="83.42835"/>

@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Siddhartha Pilgrimage Trail" xmlns="http://www.topografix.com/GPX/1/1">
+<wpt lat="28.13103" lon="83.7605"><name>D4 0.0 Sirubari</name><desc>About 1,605 m. Follow the dirt road (39DR016) east. A short 7 km day. | 시루바리: 해발 약 1,605 m. 흙 찻길(39DR016)을 따라 동쪽으로 갑니다. 7 km 짧은 날입니다.</desc><sym>Flag, Blue</sym><type>start</type></wpt>
+<wpt lat="28.1355" lon="83.76986"><name>D4 1.2 Panchamul (shops by the ward office)</name><desc>Where the team ate lunch and rested 72 min. Shop, water tap and toilets. | 판차물 (구 사무소 앞 가게): 탐사대가 점심을 먹고 72분 쉰 곳입니다. 가게와 수도, 화장실이 있습니다.</desc><sym>Restaurant</sym><type>food</type></wpt>
+<wpt lat="28.1362" lon="83.76964"><name>D4 1.4 Shivalaya temple (steps by the school)</name><desc>Climb the short steps beside the school and temple onto a footpath. | 시발라야 사원 (학교 옆 계단): 학교와 사원 옆 짧은 계단을 올라 오솔길로 들어섭니다. [map]</desc><sym>Church</sym><type>temple</type></wpt>
+<wpt lat="28.13566" lon="83.77328"><name>D4 1.9 Unmapped village path (km 1.9–3.1)</name><desc>The team walked it, but it is not on the map. Follow the GPX line. | 지도에 없는 마을길 (1.9–3.1 km): 탐사대가 걸은 길이지만 지도에 없습니다. GPX 선을 따라갑니다.</desc><sym>Danger Area</sym><type>caution</type></wpt>
+<wpt lat="28.13419" lon="83.78416"><name>D4 3.2 Team rest stop</name><desc>The team rested 16 min here. A school and Majhkateri hospital are just ahead. | 쉬어 간 자리: 탐사대가 16분 쉰 곳입니다. 조금 더 가면 학교와 마즈카테리 병원이 나옵니다.</desc><sym>Picnic Area</sym><type>rest</type></wpt>
+<wpt lat="28.13258" lon="83.78936"><name>D4 3.9 Foot of the footpath climb</name><desc>The team rested 17 min here. From here a footpath climbs about 150 m to Maju. | 오르막 걷는 길 들머리: 탐사대가 17분 쉰 곳입니다. 여기서 걷는 길로 마주까지 약 150 m를 오릅니다.</desc><sym>Picnic Area</sym><type>rest</type></wpt>
+<wpt lat="28.13141" lon="83.79511"><name>D4 4.5 Join the asphalt road</name><desc>About 0.7 km of asphalt road into Maju. Watch for vehicles. | 아스팔트 찻길 합류: 마주까지 아스팔트 찻길을 약 0.7 km 걷습니다. 차를 조심합니다. [map]</desc><sym>Danger Area</sym><type>caution</type></wpt>
+<wpt lat="28.13099" lon="83.79742"><name>D4 4.9 Majhkateri View Point</name><desc>The team rested 15 min here. The viewpoint is about 90 m off the road. | 마즈카테리 전망대: 탐사대가 15분 쉰 곳입니다. 전망대는 길에서 약 90 m 떨어져 있습니다.</desc><sym>Scenic Area</sym><type>viewpoint</type></wpt>
+<wpt lat="28.13151" lon="83.79886"><name>D4 5.1 Maju Bhanjyang</name><desc>About 1,860 m, with a welcome gate and a small park. The team slept here. Stop for lunch and a rest. | 마주 반장: 해발 약 1,860 m. 환영문과 공원이 있습니다. 탐사대는 여기서 묵었습니다. 점심을 먹고 쉬어 갑니다.</desc><sym>City (Small)</sym><type>village</type></wpt>
+<wpt lat="28.12931" lon="83.79902"><name>D4 5.5 Dirt road to Thaple</name><desc>Leave the asphalt for a dirt road: 1.4 km and about 180 m up to the Buddha. | 타플레 가는 흙 찻길: 아스팔트를 벗어나 흙 찻길로 불상까지 1.4 km, 약 180 m를 오릅니다.</desc><sym>Crossing</sym><type>junction</type></wpt>
+<wpt lat="28.12344" lon="83.80887"><name>D4 6.9 Thaple Golden Buddha</name><desc>About 2,000 m. The team took 26 min from Maju. Watch sunrise here next morning. | 타플레 황금 불상: 해발 약 2,000 m. 탐사대는 마주에서 26분 걸렸습니다. 다음 날 새벽 여기서 일출을 봅니다.</desc><sym>Flag, Red</sym><type>end</type></wpt>
 <trk><name>Day 04 · Sirubari – Maju – Thaple</name><trkseg>
 <trkpt lat="28.13103" lon="83.760497"/>
 <trkpt lat="28.13114" lon="83.760682"/>

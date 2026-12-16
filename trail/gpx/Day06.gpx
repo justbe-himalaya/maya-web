@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Siddhartha Pilgrimage Trail" xmlns="http://www.topografix.com/GPX/1/1">
+<wpt lat="28.08497" lon="83.84928"><name>D6 0.0 Rangkhola Bazaar</name><desc>About 800 m. Buy water and snacks at the shops. A half day with about 700 m of climbing. | 랑콜라 바자르: 해발 약 800 m. 가게에서 물과 간식을 삽니다. 오르막 약 700 m 반나절 길입니다. [map]</desc><sym>Flag, Blue</sym><type>start</type></wpt>
+<wpt lat="28.0856" lon="83.8488"><name>D6 0.2 Bazaar bridge, then the riverside track</name><desc>Cross the bridge and follow the riverside dirt track west, retracing 0.5 km of yesterday's arrival. | 바자르 다리 → 강변 트랙: 다리를 건너 강변 흙 트랙을 따라 서쪽으로 갑니다. 전날 들어온 길을 0.5 km 되짚습니다. [map]</desc><sym>Bridge</sym><type>bridge</type></wpt>
+<wpt lat="28.0861" lon="83.8414"><name>D6 0.9 Concrete bridge</name><desc>Cross the concrete bridge on the track and keep following the river. | 콘크리트 다리: 강변 트랙의 콘크리트 다리를 건너 계속 강을 따라갑니다. [map]</desc><sym>Bridge</sym><type>bridge</type></wpt>
+<wpt lat="28.08403" lon="83.83327"><name>D6 1.9 End of the riverside track</name><desc>The 1.9 km riverside track ends. After a short bit of asphalt the village dirt road starts to climb. | 강변 트랙 끝: 강변 트랙 1.9 km가 끝납니다. 짧은 아스팔트를 지나 마을 흙길로 오르기 시작합니다. [map]</desc><sym>Crossing</sym><type>junction</type></wpt>
+<wpt lat="28.07914" lon="83.841"><name>D6 3.2 Siddhartha Highway (NH47)</name><desc>0.15–0.2 km on the highway, including the Sumre Khola bridge. Watch the traffic. | 싯다르타 하이웨이 (NH47): 하이웨이를 0.15–0.2 km 걷습니다. 숨레 콜라 다리가 끼어 있습니다. 차를 조심합니다. [map]</desc><sym>Danger Area</sym><type>caution</type></wpt>
+<wpt lat="28.07775" lon="83.84225"><name>D6 3.6 Gaunpharka (school)</name><desc>Leave the highway for a village road past a school. Try asking for water here. | 가운파르카 (학교): 하이웨이를 벗어나 마을길로 들어섭니다. 학교 옆을 지납니다. 물을 부탁해 봅니다. [map]</desc><sym>City (Small)</sym><type>village</type></wpt>
+<wpt lat="28.07637" lon="83.84271"><name>D6 3.9 Long dirt-track climb begins</name><desc>A steady climb of about 490 m over 3.8 km, to km 7.7. No steps. | 긴 오르막 흙 트랙 시작: 7.7 km 지점까지 약 3.8 km에 490 m쯤 꾸준히 오릅니다. 계단은 없습니다. [map]</desc><sym>Danger Area</sym><type>caution</type></wpt>
+<wpt lat="28.06136" lon="83.83387"><name>D6 7.7 Join dirt road 39DR019</name><desc>The climb is nearly over. Follow the dirt road 0.7 km to Chandrakot. | 39DR019 흙 찻길 합류: 오르막이 거의 끝납니다. 흙 찻길을 따라 찬드라콧까지 0.7 km입니다. [map]</desc><sym>Crossing</sym><type>junction</type></wpt>
+<wpt lat="28.05695" lon="83.83601"><name>D6 8.4 Chandrakot</name><desc>About 1,450 m. Here you join the Millennium Trek. Spend the afternoon resting in the village. | 찬드라콧: 해발 약 1,450 m. 여기서 밀레니엄 트렉에 합류합니다. 오후는 마을에서 쉽니다. [map]</desc><sym>Flag, Red</sym><type>end</type></wpt>
 <trk><name>Day 06 · Rangkhola – riverside track – Chandrakot</name><trkseg>
 <trkpt lat="28.084969" lon="83.849283"/>
 <trkpt lat="28.085113" lon="83.849363"/>
