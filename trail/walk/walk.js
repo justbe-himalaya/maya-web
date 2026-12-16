@@ -158,6 +158,7 @@ function init(R,P){
   const n=P.filter(p=>!p.demo).length,note=$('.wk-note');
   if(note&&!n)note.hidden=false;
   drawProf();chips();setBtn();seek(0);
+  window.walkPickDay=pick;
   // start a day from the day cards: #walk-day-7
   const m=location.hash.match(/^#walk-day-(\d+)$/);if(m)pick(+m[1]);
 }
