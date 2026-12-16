@@ -220,13 +220,13 @@ const tips=[
 ["Come back to now","지금 이 순간으로","When you return to this moment, you can make this moment richer.","이 순간으로 돌아오면 이 순간을 더 풍요롭게 만들 수 있습니다."]];
 const lang=()=>document.documentElement.dataset.lang;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const arr=(w,st=420)=>{const[a,b]=w.split(':').map(Number);const m=st+Math.round((a*60+b)*1.75/10)*10;return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')};
+const arr=(w,st=480)=>{const[a,b]=w.split(':').map(Number);const m=st+Math.round((a*60+b)*1.75/10)*10;return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')};
 const spark=(p)=>{const mn=Math.min(...p),mx=Math.max(...p),r=Math.max(mx-mn,80);return 'M'+p.map((v,i)=>(i/(p.length-1)*300).toFixed(1)+','+(44-(v-mn)/r*40).toFixed(1)).join('L')};
 document.getElementById('cards').innerHTML=D.map((d,i)=>{const t=T[i],p=t.prof;const path=spark(p);
 return `<article class="day"><img class="ph" src="img/day${String(i+1).padStart(2,'0')}.jpg" alt="" loading="lazy" width="600" height="400"><div class="h"><span class="n"><span lang="en">Day ${i+1}</span><span lang="ko">${i+1}일</span></span><span class="km">${t.km.toFixed(1)} km</span></div>
 <h3><span lang="en">${esc(d[0])}</span><span lang="ko">${esc(d[1])}</span></h3>
 <svg viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"><path d="${path}L300,46L0,46Z" fill="var(--gold)" opacity=".18"/><path d="${path}" fill="none" stroke="var(--gold)" stroke-width="2"/></svg>
-<div class="meta"><span>↑ ${t.up.toLocaleString()} m</span><span>↓ ${t.dn.toLocaleString()} m</span><span>${t.max.toLocaleString()} m <span lang="en">high</span><span lang="ko">최고</span></span><span>${d[4]} <span lang="en">walking</span><span lang="ko">걷기</span></span><span>${i==1?`<span lang="en">5:00 start → arrive ~${arr(d[4],300)}</span><span lang="ko">5시 출발 → 도착 약 ${arr(d[4],300)}</span>`:`<span lang="en">7:00 start → arrive ~${arr(d[4])}</span><span lang="ko">7시 출발 → 도착 약 ${arr(d[4])}</span>`}</span></div>
+<div class="meta"><span>↑ ${t.up.toLocaleString()} m</span><span>↓ ${t.dn.toLocaleString()} m</span><span>${t.max.toLocaleString()} m <span lang="en">high</span><span lang="ko">최고</span></span><span>${d[4]} <span lang="en">walking</span><span lang="ko">걷기</span></span><span>${i==1?`<span lang="en">5:00 start → arrive ~${arr(d[4],300)}</span><span lang="ko">5시 출발 → 도착 약 ${arr(d[4],300)}</span>`:`<span lang="en">8:00 start → arrive ~${arr(d[4])}</span><span lang="ko">8시 출발 → 도착 약 ${arr(d[4])}</span>`}</span></div>
 <p><span lang="en">${esc(d[5])}</span><span lang="ko">${esc(d[6])}</span></p>
 ${d[7]?'<span class="tag"><span lang="en">Not yet walked · check locally</span><span lang="ko">아직 안 걸어 본 길 · 현지 확인</span></span>':'<span class="tag v"><span lang="en">Walked by the first team</span><span lang="ko">1차 탐사대가 걸은 길</span></span>'}
 <div class="acts"><a class="pri" href="#dd" data-dd="${i+1}"><span lang="en">Day guide</span><span lang="ko">하루 안내</span></a><a href="#walk" data-walk="${i+1}"><span lang="en">▶ On the map</span><span lang="ko">▶ 지도로 걷기</span></a></div>
