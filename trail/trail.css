@@ -262,3 +262,35 @@ html[data-lang=ko] .quote.big p{font-size:clamp(24px,3.4vw,44px);line-height:1.5
 .ch-body .links{margin-top:10px}
 .ch-body .links a{color:var(--deep);border-bottom-color:var(--gold);font-size:16px}
 .ch-body .links a:hover{color:var(--gold)}
+
+/* ---- review round 3 ---- */
+.fly{padding-top:clamp(56px,7vw,100px);padding-bottom:clamp(40px,5vw,72px)}
+.fly h2{font-size:clamp(28px,3.4vw,44px)}
+.fly .fl-head,.fly .fl-bar,.fly .fl-days,.fly .fl-credit{max-width:none;padding-left:max(var(--gut),calc(50vw - 620px));padding-right:max(var(--gut),calc(50vw - 620px))}
+.quote.big{max-width:none}
+.quote.big p{max-width:18em}
+html[data-lang=ko] .quote.big p{max-width:20em}
+.end-txt>p.links{margin-top:28px;max-width:none}
+.end h2{color:#fff;opacity:.85}
+.end::after{background:linear-gradient(180deg,rgba(0,0,0,.08) 30%,rgba(8,10,8,.78))}
+.end-img{object-position:72% 50%}
+.hero-txt,.end-txt{box-sizing:border-box;max-width:calc(1240px + 2*var(--gut))}
+html[data-lang=en] .ch-text::first-letter{font:500 3.05em/.74 var(--serif);margin:.09em .05em 0 -.03em}
+.ch-lead{align-items:start}
+.ch-text{font-size:clamp(18px,1.6vw,21px);line-height:1.75}
+html[data-lang=ko] .ch-text{font-size:clamp(17px,1.45vw,19px);line-height:1.9}
+.f.inter .zoom{aspect-ratio:16/9;max-height:none;background:none}
+.f.inter img{object-fit:cover;object-position:50% 68%}
+.ch.split .ch-title{padding-left:max(var(--gut),calc(50vw - 620px))}
+.day h3{text-wrap:pretty}
+.day svg{height:48px}
+.guides .mono{white-space:nowrap}
+.fly:not(.started) .fl-stop:not(.start):not(.last) span{display:none}
+.fly:not(.started) .fl-play{visibility:hidden}
+@media(max-width:640px){
+  .links{gap:14px 24px}
+  .fl-card{left:10px;right:10px;width:auto}
+  .day.nop{grid-template-columns:36px minmax(0,1fr);grid-template-areas:"n b"}
+  .day .acts{gap:6px 12px}.st{flex-basis:100%}
+  #ch2 .mosaic .row{flex-wrap:wrap}#ch2 .mosaic .row .f{flex:1 1 calc(50% - 8px)}
+}
