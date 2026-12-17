@@ -258,3 +258,7 @@ html[data-lang=ko] .quote.big p{font-size:clamp(24px,3.4vw,44px);line-height:1.5
   .f.inter{padding-inline:0}
   .f.inter figcaption{padding-inline:var(--gut)}
 }
+.ch-link{margin:22px 0 0;font-size:14px;color:var(--mute)}
+.ch-body .links{margin-top:10px}
+.ch-body .links a{color:var(--deep);border-bottom-color:var(--gold);font-size:16px}
+.ch-body .links a:hover{color:var(--gold)}
