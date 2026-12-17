@@ -7,9 +7,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let DATA=null,cur=0;
 const L={
  en:{km:'km',place:'Place',note:'Good to know',lunch:'Lunch',water:'Water',surface:'Underfoot',unwalked:'Not yet walked',cautions:'Take care',lodging:'Where to sleep',walk:'Walk this day on the map',map:'map only',unv:'to be checked',
-     st:{stayed:'first team stayed',recommended:'recommended',unverified:'unverified',alternative:'alternative'},prev:'Previous day',next:'Next day',close:'Close',alt:n=>`Map and elevation profile of day ${n}`,zoom:'Tap the map to open it full size.'},
+     st:{stayed:'first team stayed',recommended:'recommended',unverified:'unverified',alternative:'alternative',local:'confirmed by locals'},prev:'Previous day',next:'Next day',close:'Close',alt:n=>`Map and elevation profile of day ${n}`,zoom:'Tap the map to open it full size.'},
  ko:{km:'km',place:'지점',note:'알아둘 것',lunch:'점심',water:'물',surface:'길 바닥',unwalked:'안 걸어본 구간',cautions:'주의',lodging:'숙소',walk:'이 날을 지도로 걸어보기',map:'지도 정보',unv:'미확인',
-     st:{stayed:'탐사대 숙박',recommended:'추천',unverified:'미확인',alternative:'대안'},prev:'전날',next:'다음 날',close:'닫기',alt:n=>`${n}일차 지도와 고도`,zoom:'지도를 누르면 크게 볼 수 있어요.'}
+     st:{stayed:'탐사대 숙박',recommended:'추천',unverified:'미확인',alternative:'대안',local:'현지 확인'},prev:'전날',next:'다음 날',close:'닫기',alt:n=>`${n}일차 지도와 고도`,zoom:'지도를 누르면 크게 볼 수 있어요.'}
 };
 function render(){
   const d=DATA[cur-1],l=lang(),t=L[l],i=l==='ko'?0:1,n=d.day;
