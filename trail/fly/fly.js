@@ -28,7 +28,9 @@ const t=k=>T[lang()][k];
 
 function hasGL(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
 
-let booted=false,pendingPlay=false;
+let booted=false,pendingPlay=false,pendingDay=0,api=null;
+window.flyPlay=()=>{if(api)api.play();else{pendingPlay=true;boot()}};
+window.flyPickDay=n=>{if(api)api.pickDay(n,true);else{pendingDay=n;pendingPlay=false;boot()}};
 function boot(){
   if(booted)return;booted=true;
   if(!hasGL()){root.classList.add('nogl');$('.fl-msg').textContent=t('nogl');return}
@@ -46,7 +48,7 @@ function fail(e){if(e)console.error('fly:',e);root.classList.remove('loading');r
 if('IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();boot()}},{rootMargin:'700px 0px'});io.observe(root);
 }else boot();
-$('.fl-go').addEventListener('click',()=>{pendingPlay=true;boot();if(window.flyPlay)window.flyPlay()});
+$('.fl-go').addEventListener('click',()=>window.flyPlay());
 
 function init(R,P){
   const ml=window.maplibregl;
@@ -86,7 +88,7 @@ function init(R,P){
   };
   let map;try{map=new ml.Map({container:$('.fl-map'),style,...OVER(),maxPitch:78,minZoom:6.5,maxZoom:16,
     attributionControl:{compact:true},cooperativeGestures:true,locale:T[lang()].coop,fadeDuration:0,pixelRatio:Math.min(devicePixelRatio,2)})}catch(e){fail();return}
-  map.addControl(new ml.NavigationControl({visualizePitch:true,showZoom:true}),'top-right');
+  map.addControl(new ml.NavigationControl({visualizePitch:true,showZoom:true}),'bottom-right');
 
   // ---- DOM markers
   const mk=(html,cls,ll,anchor)=>{const el=document.createElement('div');el.className=cls;el.innerHTML=html;return new ml.Marker({element:el,anchor:anchor||'center'}).setLngLat(ll).addTo(map)};
@@ -96,7 +98,7 @@ function init(R,P){
   mk(`<span>${L2(START[0],START[1])}</span>`,'fl-stop start',[pts[0].lon,pts[0].lat],'left');
   DAYS.forEach((d,i)=>{const e=at(d.base+d.km);STOPM[i]=mk(`<em>${d.n}</em><span>${L2(STOP[i][0],STOP[i][1])}</span>`,'fl-stop'+(i==17?' last':''),[e.lon,e.lat],'left')});
   const walker=mk('<i></i>','fl-walker',[pts[0].lon,pts[0].lat]);
-  P.forEach((p,i)=>{const m=mk(`<img src="${esc(p.thumb)}" alt="" loading="lazy">`,'fl-pin',[p.lon,p.lat]);
+  P.forEach((p,i)=>{const m=mk(`<button type="button" aria-label="${esc(p[lang()]||'')}"><img src="${esc(p.thumb)}" alt="" loading="lazy"></button>`,'fl-pin',[p.lon,p.lat]);
     m.getElement().addEventListener('click',e=>{e.stopPropagation();showCard(p,true)});p.m=m});
 
   map.on('load',()=>{
@@ -106,15 +108,19 @@ function init(R,P){
     map.addLayer({id:'route',type:'line',source:'route',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#fbf3e2','line-width':lw(1.3,3),'line-opacity':0.9}});
     map.addLayer({id:'route-done',type:'line',source:'route',layout:{'line-join':'round','line-cap':'round'},paint:{'line-width':lw(2.6,5.5),'line-gradient':grad(0)}});
     root.classList.remove('loading');root.classList.add('ready');
-    if(pendingPlay)play();
+    api={play,pickDay};if(pendingDay)pickDay(pendingDay,true);else if(pendingPlay)play();
+    setTimeout(()=>{const a=root.querySelector('.maplibregl-ctrl-attrib');a&&a.classList.remove('maplibregl-compact-show')},1500);
   });
   map.on('webglcontextlost',()=>{pause();$('.fl-msg').textContent=t('nogl');root.classList.add('nogl')});
 
+  let flightId=0;
+  function flight(c,dur,done){const id=++flightId;map.flyTo({...c,duration:dur,essential:true,curve:1.5});
+    const h=()=>{if(map.isMoving())return;map.off('moveend',h);if(id===flightId)done()};map.on('moveend',h)}
   function grad(f){f=Math.max(1e-6,Math.min(1,f));return ['step',['line-progress'],'#E7B862',f,'rgba(231,184,98,0)']}
 
   // ---- HUD + profile
   const hud=$('.fl-hud'),card=$('.fl-card'),prof=$('.fl-prof'),cv=prof.querySelector('canvas'),ctx=cv.getContext('2d');
-  let s=0,playing=false,raf=0,last=0,hold=0,speed=3,camB=OVER().bearing,curDay=0,pi=0,gradTick=0,mode='over';
+  let camZ=null,s=0,playing=false,raf=0,last=0,hold=0,speed=3,camB=OVER().bearing,curDay=0,pi=0,gradTick=0,mode='over';
   const BASE=0.5; // km per second at 1x
   function hudSet(g){
     const d=dayOf(g),p=at(g),i=d.n-1;const from=i?STOP[i-1]:START,to=STOP[i];
@@ -122,7 +128,7 @@ function init(R,P){
     hud.hidden=false;
   }
   function drawProf(){
-    const w=prof.clientWidth,h=prof.clientHeight;if(!w)return;const r=Math.min(devicePixelRatio,2);cv.width=w*r;cv.height=h*r;ctx.setTransform(r,0,0,r,0,0);
+    const w=prof.clientWidth,h=prof.clientHeight;if(!w)return;const r=Math.min(devicePixelRatio,2);if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}ctx.setTransform(r,0,0,r,0,0);
     ctx.clearRect(0,0,w,h);const X=g=>g/TOTAL*w,Y=e=>h-4-(e/2600)*(h-10);
     ctx.beginPath();ctx.moveTo(0,h);pts.forEach((p,i)=>{if(i%3==0)ctx.lineTo(X(p.g),Y(p.e))});ctx.lineTo(w,h);ctx.closePath();
     ctx.fillStyle='rgba(251,243,226,.16)';ctx.fill();
@@ -136,7 +142,7 @@ function init(R,P){
 
   // ---- day chips
   const chips=$('.fl-days');
-  chips.innerHTML=`<button data-d="0" aria-pressed="true">${L2(T.en.all,T.ko.all)}</button>`+DAYS.map(d=>`<button data-d="${d.n}" aria-pressed="false">${d.n}</button>`).join('');
+  chips.innerHTML=`<button data-d="0" aria-pressed="true">${L2(T.en.all,T.ko.all)}</button>`+DAYS.map(d=>`<button data-d="${d.n}" aria-pressed="false" aria-label="${esc(t('day')(d.n))}">${d.n}</button>`).join('');
   chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.d;if(!n){overview();return}pickDay(n,true)});
   function chipSet(n){chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===n))}
 
@@ -144,14 +150,16 @@ function init(R,P){
   const Z=()=>(mob()?12.1:12.7)-Math.log2(speed)*0.45;
   const PITCH=()=>mob()?62:68;
   function tgtBearing(g){const a=at(g-0.9),b=at(g+2.2);return brg(a,b)}
-  function camAt(g){const p=at(g);return{center:[p.lon,p.lat],zoom:Z(),pitch:PITCH(),bearing:camB}}
+  function camAt(g){const p=at(g);return{center:[p.lon,p.lat],zoom:camZ==null?Z():camZ,pitch:PITCH(),bearing:camB}}
   function place(g,dt,snap){
     const p=at(g);const tb=tgtBearing(g);
     camB=snap?tb:camB+adiff(tb,camB)*Math.min(1,dt*0.9);
+    camZ=(snap||camZ==null)?Z():camZ+(Z()-camZ)*Math.min(1,dt*1.5);
     map.jumpTo(camAt(g));walker.setLngLat([p.lon,p.lat]);
     if(snap||++gradTick%3==0)map.setPaintProperty('route-done','line-gradient',grad(p.l/PL));
     const d=dayOf(g).n;if(d!==curDay){curDay=d;chipSet(d);dayFlash(d)}
     hudSet(g);drawProf();
+    prof.setAttribute('aria-valuenow',g.toFixed(1));prof.setAttribute('aria-valuetext',t('day')(d)+', '+g.toFixed(1)+' km');
     if(snap||gradTick%15==0)near(g);
   }
   // only what is close to the walker stays on screen while flying
@@ -159,7 +167,7 @@ function init(R,P){
   map.on('zoom',()=>root.classList.toggle('zlo',map.getZoom()<10.2));root.classList.toggle('zlo',map.getZoom()<10.2);
   function dayFlash(n){const f=$('.fl-flash');const i=n-1,from=i?STOP[i-1]:START,to=STOP[i];
     f.innerHTML=`<span class="k">${esc(t('day')(n))}</span><span class="v">${L2(to[0],to[1])}</span><span class="m">${DAYS[i].km.toFixed(1)} km</span>`;
-    f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
+    f.classList.remove('on','fl-end');void f.offsetWidth;f.classList.add('on');if(reduce){clearTimeout(f._t);f._t=setTimeout(()=>f.classList.remove('on'),2500)}}
 
   function frame(now){
     if(!playing)return;const dt=Math.min(0.05,(now-last)/1000);last=now;
@@ -171,46 +179,49 @@ function init(R,P){
   function setPlaying(v){playing=v;root.classList.toggle('playing',v);const b=$('.fl-play');b.innerHTML=v?L2(T.en.pause,T.ko.pause):L2(s>0&&s<TOTAL?T.en.resume:s>=TOTAL?T.en.again:T.en.play,s>0&&s<TOTAL?T.ko.resume:s>=TOTAL?T.ko.again:T.ko.play);b.setAttribute('aria-pressed',v)}
   function run(){cancelAnimationFrame(raf);mode='fly';setPlaying(true);last=performance.now();raf=requestAnimationFrame(frame)}
   function play(){
-    pendingPlay=false;$('.fl-poster')&&root.classList.add('started');
-    if(s>=TOTAL){s=0;pi=0}
+    pendingPlay=false;root.classList.add('started');
+    if(s>=TOTAL){s=0;pi=0;hold=0;mode='over'}
     if(mode==='over'||reduce){
-      camB=tgtBearing(s);const c=camAt(s);
-      if(reduce){map.jumpTo(c);place(s,0,true);run();return}
-      setPlaying(true);
-      map.flyTo({...c,duration:4200,curve:1.5,essential:true});
-      map.once('moveend',()=>{if(playing){place(s,0,true);run()}});
-      mode='intro';
+      camB=tgtBearing(s);camZ=Z();const c=camAt(s);
+      if(reduce){mode='fly';map.jumpTo(c);place(s,0,true);run();return}
+      setPlaying(true);mode='intro';
+      flight(c,4200,()=>{if(playing){place(s,0,true);run()}});
     }else run();
   }
   function pause(){cancelAnimationFrame(raf);setPlaying(false)}
-  function finish(){pause();cardHide();const f=$('.fl-flash');f.innerHTML=`<span class="v">${esc(t('end'))}</span>`;f.classList.remove('on');void f.offsetWidth;f.classList.add('on','end');
+  function interrupt(){flightId++;if(mode==='intro')mode='fly'}
+  function finish(){pause();cardHide();mode='over';const f=$('.fl-flash');f.innerHTML=`<span class="v">${esc(t('end'))}</span>`;f.classList.remove('on');void f.offsetWidth;f.classList.add('on','fl-end');
     if(!reduce){const end=at(TOTAL);map.easeTo({center:[end.lon,end.lat],zoom:14.6,pitch:60,bearing:camB+140,duration:9000,easing:x=>x*(2-x)})}}
-  function pickDay(n,go){pause();s=DAYS[n-1].base+0.001;pi=P.findIndex(p=>p.g>=s);if(pi<0)pi=P.length;curDay=0;cardHide();
-    camB=tgtBearing(s);const c=camAt(s);
-    if(reduce){map.jumpTo(c);place(s,0,true);if(go)run();return}
-    mode='intro';map.flyTo({...c,duration:2600,essential:true});setPlaying(!!go);
-    map.once('moveend',()=>{place(s,0,true);if(go&&playing)run()})}
-  function overview(){pause();mode='over';near(0);chipSet(0);cardHide();hud.hidden=true;map.flyTo({...OVER(),duration:reduce?0:2800,essential:true});s=0;pi=0;curDay=0;drawProf();setPlaying(false)}
-  window.flyPlay=()=>{if(root.classList.contains('ready'))play();else pendingPlay=true};
-  window.flyPickDay=n=>{if(!root.classList.contains('ready')){pendingPlay=false;boot();const w=()=>root.classList.contains('ready')?pickDay(n,true):setTimeout(w,200);w();return}pickDay(n,true)};
+  function pickDay(n,go){pause();root.classList.add('started');s=DAYS[n-1].base+0.001;pi=P.findIndex(p=>p.g>=s);if(pi<0)pi=P.length;hold=0;curDay=0;cardHide();
+    camB=tgtBearing(s);camZ=Z();const c=camAt(s);
+    if(reduce){mode='fly';map.jumpTo(c);place(s,0,true);if(go)run();return}
+    mode='intro';setPlaying(!!go);
+    flight(c,2600,()=>{mode='fly';place(s,0,true);if(go&&playing)run()})}
+  function overview(){pause();flightId++;mode='over';root.classList.remove('started');near(0);chipSet(0);cardHide();hud.hidden=true;$('.fl-flash').classList.remove('on','fl-end');
+    s=0;pi=0;hold=0;curDay=0;map.flyTo({...OVER(),duration:reduce?0:2800,essential:true});drawProf();setPlaying(false)}
+  function seek(g){interrupt();root.classList.add('started');s=Math.max(0,Math.min(TOTAL,g));pi=P.findIndex(p=>p.g>s);if(pi<0)pi=P.length;hold=0;mode='fly';place(s,0,true)}
 
   $('.fl-play').addEventListener('click',()=>playing?pause():play());
   $('.fl-speed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;speed=+b.dataset.s;$('.fl-speed').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
   // scrub on the profile
   let drag=false;
-  const scrub=e=>{const r=prof.getBoundingClientRect();s=Math.max(0,Math.min(TOTAL,(e.clientX-r.left)/r.width*TOTAL));pi=P.findIndex(p=>p.g>s);if(pi<0)pi=P.length;mode='fly';place(s,0,true)};
+  const scrub=e=>{const r=prof.getBoundingClientRect();seek((e.clientX-r.left)/r.width*TOTAL)};
   prof.addEventListener('pointerdown',e=>{drag=true;prof.setPointerCapture(e.pointerId);if(playing)pause();if(!s)setPlaying(false);scrub(e)});
   prof.addEventListener('pointermove',e=>{if(drag)scrub(e)});
-  prof.addEventListener('pointerup',()=>{drag=false;setPlaying(false)});
-  prof.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();if(playing)pause();s=Math.max(0,Math.min(TOTAL,s+k*(e.shiftKey?10:1)));mode='fly';place(s,0,true);setPlaying(false)});
+  const up=()=>{if(drag){drag=false;setPlaying(false)}};
+  prof.addEventListener('pointerup',up);prof.addEventListener('pointercancel',up);prof.addEventListener('lostpointercapture',up);
+  prof.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:10,PageDown:-10}[e.key];let g=null;
+    if(k)g=s+k*(e.shiftKey&&Math.abs(k)==1?10:1);else if(e.key==='Home')g=0;else if(e.key==='End')g=TOTAL;if(g==null)return;
+    e.preventDefault();if(playing)pause();seek(g);setPlaying(false)});
   // user grabs the map: stop flying
-  map.on('dragstart',()=>{if(playing)pause()});
-  map.on('wheel',()=>{if(playing)pause()});
+  map.on('dragstart',()=>{if(playing||mode==='intro'){interrupt();pause()}});
+  map.on('wheel',e=>{const o=e.originalEvent;if((o.ctrlKey||o.metaKey||document.fullscreenElement)&&(playing||mode==='intro')){interrupt();pause()}});
   // full screen
-  const fsb=$('.fl-fs'),stage=$('.fl-stage');
+  const fsb=$('.fl-fs'),stage=$('.fl-stage'),box=$('.fl-box')||stage;
   if(!document.fullscreenEnabled&&!document.webkitFullscreenEnabled)fsb.hidden=true;
-  fsb.addEventListener('click',()=>{const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else(stage.requestFullscreen||stage.webkitRequestFullscreen).call(stage)});
-  document.addEventListener('fullscreenchange',()=>{const on=!!document.fullscreenElement;fsb.setAttribute('aria-pressed',on);on?map.cooperativeGestures.disable():map.cooperativeGestures.enable();setTimeout(()=>map.resize(),60)});
+  fsb.addEventListener('click',()=>{const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else(box.requestFullscreen||box.webkitRequestFullscreen).call(box)});
+  const fsc=()=>{const on=!!(document.fullscreenElement||document.webkitFullscreenElement);fsb.setAttribute('aria-pressed',on);fsb.setAttribute('aria-label',t(on?'exitfull':'full'));on?map.cooperativeGestures.disable():map.cooperativeGestures.enable();setTimeout(()=>map.resize(),60)};
+  document.addEventListener('fullscreenchange',fsc);document.addEventListener('webkitfullscreenchange',fsc);
   // pause when scrolled away or tab hidden
   new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting&&playing)pause()})},{threshold:0.15}).observe(stage);
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()});
@@ -228,8 +239,14 @@ function init(R,P){
   }
   function cardHide(){card.classList.remove('on');clearTimeout(cardT);cardT=setTimeout(()=>{card.hidden=true},320)}
   card.addEventListener('mouseenter',()=>clearTimeout(cardT));
+  card.addEventListener('mouseleave',()=>{if(!card.hidden&&playing){clearTimeout(cardT);cardT=setTimeout(cardHide,2500)}});
 
   new MutationObserver(()=>{if(!hud.hidden)hudSet(s);setPlaying(playing)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});
-  setPlaying(false);drawProf();
+  function labels(){prof.setAttribute('aria-label',lang()==='ko'?'길 위의 위치':'Position on the trail');$('.fl-speed').setAttribute('aria-label',t('speed'));
+    fsb.setAttribute('aria-label',t(document.fullscreenElement?'exitfull':'full'));$('.fl-map').setAttribute('aria-label',lang()==='ko'?'길 전체 3D 지도':'3D map of the trail');
+    chips.querySelectorAll('button[data-d]').forEach(b=>{const n=+b.dataset.d;if(n)b.setAttribute('aria-label',t('day')(n))});
+    P.forEach(p=>{const b=p.m&&p.m.getElement().querySelector('button');b&&b.setAttribute('aria-label',p[lang()]||'')})}
+  new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});
+  labels();setPlaying(false);drawProf();
 }
 })();
