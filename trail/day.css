@@ -23,3 +23,7 @@
 #dd .dd-walk{display:inline-block;margin-top:14px;padding:10px 16px;border-radius:4px;background:#23382D;color:#fff;text-decoration:none;font-weight:600;font-size:14px}
 @media (max-width:640px){#dd .dd-body{padding:4px 14px 20px}#dd td{padding:6px 5px}#dd table{font-size:13px}}
 #dd .dd-zoom{font-size:12px!important;color:#7a7466;margin:4px 0 0}
+#dd .dd-ph{list-style:none;display:flex;gap:12px;margin:18px 0 8px;padding:0 0 10px;overflow-x:auto;scroll-snap-type:x proximity}
+#dd .dd-ph li{flex:none;width:min-content;margin:0;scroll-snap-align:start}
+#dd .dd-ph img{display:block;height:clamp(190px,30vh,260px);width:auto;max-width:none;margin:0}
+#dd .dd-ph span{display:block;margin-top:6px;font-size:13px;line-height:1.4}
