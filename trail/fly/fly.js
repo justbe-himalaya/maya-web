@@ -68,6 +68,7 @@ function init(R,P){
   const dayOf=g=>{for(let i=DAYS.length-1;i>=0;i--)if(g>=DAYS[i].base-1e-6)return DAYS[i];return DAYS[0]};
 
   // ---- photos: global km along the route
+  P=P.filter(p=>!p.x); // x: shown only in the day guides
   P.forEach(p=>{if(p.g==null){const d=DAYS[p.day-1];p.g=d.base+Math.min(p.km||0,d.km)}});
   P.sort((a,b)=>a.g-b.g);
 
